@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1d038f">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Aplicación del Clima</title>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Aplicación de Clima</h1>
+    <input type="text" id="ciudadEntrada" placeholder="Ingrese una ciudad">
+    <button id="botonBusqueda">Buscar</button>
+    <button id="botonUbicacion">📍 Mi ubicación</button>
+    <div id="sugerencias"></div>
+    <div id="datosClima"></div>
+
+<div id="pronosticoHoras"></div>
+
+<div id="pronostico"></div>
+
+    <p class="atribucion">
+      Datos meteorológicos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>
+    </p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
