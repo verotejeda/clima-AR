@@ -44,11 +44,15 @@ function leerAlerta(xml) {
     const textos = [];
     const urls = new Set();
     let algunFeedOk = false;
+    let principalOk = false;   // ¿el feed general de alertas trajo avisos?
 
     for (const feed of FEEDS) {
         try {
             const t = await bajar(feed);
+            if (!/<(rss|alert)[\s>]/.test(t)) throw new Error(feed + ' no devolvió XML');
+            if (feed === FEEDS[0]) principalOk = /<item[\s>]/.test(t);
             algunFeedOk = true;
+            console.log('Feed leído:', feed, '|', t.length, 'caracteres | inicio:', t.slice(0, 250).replace(/\s+/g, ' '));
             if (/<alert[\s>]/.test(t)) textos.push(t);
             for (const m of t.matchAll(/https?:\/\/[^\s"'<>]+\.xml/g)) {
                 if (!m[0].includes('rss_')) urls.add(m[0]);
@@ -57,22 +61,42 @@ function leerAlerta(xml) {
     }
     if (!algunFeedOk) { console.error('No se pudo leer ningún feed del SMN. No se modifica alertas.json.'); process.exit(1); }
 
-    const lista = [...urls].sort().reverse().slice(0, 80);   // los más nuevos primero
-    const bajados = await Promise.allSettled(lista.map(bajar));
-    bajados.forEach(r => { if (r.status === 'fulfilled') textos.push(r.value); });
+    const lista = [...urls].slice(0, 190);   // el SMN admite 200 pedidos cada 10 minutos
+    console.log('Archivos CAP encontrados en los feeds:', urls.size);
+    let fallos = urls.size - lista.length;
+    for (let k = 0; k < lista.length; k += 10) {
+        const bajados = await Promise.allSettled(lista.slice(k, k + 10).map(bajar));
+        bajados.forEach(r => { if (r.status === 'fulfilled' && /<alert[\s>]/.test(r.value)) textos.push(r.value); else fallos++; });
+    }
+    const completo = principalOk && fallos === 0;
+    console.log('Feed general con avisos:', principalOk, '| archivos fallidos:', fallos);
 
-    let alertas = textos.flatMap(leerAlerta);
-    const reemplazadas = new Set(alertas.flatMap(a => a.refs.split(/[\s,]+/)));   // actualizadas o canceladas
+    const todas = textos.flatMap(leerAlerta);
+    const reemplazadas = new Set(todas.flatMap(a => a.refs.split(/[\s,]+/)));   // actualizadas o canceladas
     const ahora = Date.now();
     const vistos = new Set();
+    const motivos = {};
 
-    alertas = alertas.filter(a =>
-        a.status === 'Actual' && a.tipo !== 'Cancel' && a.poligonos.length > 0 &&
-        !reemplazadas.has(a.id) &&
-        (a.hasta ? Date.parse(a.hasta) > ahora : ahora - Date.parse(a.desde) < 36 * 3600 * 1000) &&
-        !vistos.has(a.id + a.evento) && vistos.add(a.id + a.evento)
-    ).map(({ id, status, tipo, refs, ...resto }) => resto);
+    const motivo = a => {
+        if (a.status !== 'Actual') return 'estado ' + a.status;
+        if (a.tipo === 'Cancel') return 'cancelada';
+        if (a.poligonos.length === 0) return 'sin polígono';
+        if (reemplazadas.has(a.id)) return 'reemplazada';
+        if (a.hasta ? Date.parse(a.hasta) <= ahora : ahora - Date.parse(a.desde) >= 36 * 3600 * 1000) return 'vencida';
+        if (vistos.has(a.id + a.evento)) return 'repetida';
+        vistos.add(a.id + a.evento);
+        return '';
+    };
 
-    fs.writeFileSync('alertas.json', JSON.stringify({ actualizado: new Date().toISOString(), alertas }, null, 1));
+    const alertas = [];
+    todas.forEach(a => {
+        const m = motivo(a);
+        motivos[m || 'VIGENTE'] = (motivos[m || 'VIGENTE'] || 0) + 1;
+        if (!m) { const { id, status, tipo, refs, ...resto } = a; alertas.push(resto); }
+    });
+    console.log('Alertas leídas:', todas.length, JSON.stringify(motivos));
+    todas.slice(0, 5).forEach(a => console.log(' -', a.evento, '| desde', a.desde, '| hasta', a.hasta, '| polígonos', a.poligonos.length));
+
+    fs.writeFileSync('alertas.json', JSON.stringify({ actualizado: new Date().toISOString(), completo, alertas }, null, 1));
     console.log(`Feeds leídos. Archivos CAP revisados: ${textos.length}. Alertas vigentes: ${alertas.length}`);
 })();

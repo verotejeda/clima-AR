@@ -1,5 +1,5 @@
 // Permite instalar la app y abrirla aunque falle internet un momento
-const CACHE = 'clima-v2';
+const CACHE = 'clima-v3';
 const BASE = ['./', 'index.html', 'style.css', 'script.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

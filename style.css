@@ -477,7 +477,6 @@ button {
 .info-extra { font-size: 14px; }
 .grafico { margin-top: 14px; background: rgba(255,255,255,0.75); border-radius: 12px; padding: 8px; }
 .grafico h3 { margin: 4px 0; font-size: 14px; }
-.confianza { font-size: 12px; }
 @media (min-width: 901px) {
     .pronostico-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 }

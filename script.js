@@ -70,8 +70,8 @@ function mostrarCargando() {
 async function mostrarLugar(lugar) {
     try {
         mostrarCargando();
-        const [datos, confianza, aire, alertas] = await Promise.all([
-            pedirPronostico(lugar), pedirConfianza(lugar), pedirAire(lugar), pedirAlertas()
+        const [datos, aire, alertas] = await Promise.all([
+            pedirPronostico(lugar), pedirAire(lugar), pedirAlertas()
         ]);
         localStorage.setItem('ultimoLugar', JSON.stringify(lugar));
         mostrarDatosClima(lugar, datos);
@@ -80,7 +80,7 @@ async function mostrarLugar(lugar) {
         mostrarExtras(datos, aire);
         mostrarPronosticoPorHora(datos);
         dibujarGrafico(datos);
-        mostrarPronostico(datos, confianza);
+        mostrarPronostico(datos);
     } catch (error) {
         console.error(error);
         document.getElementById('datosClima').innerHTML = '';
@@ -114,31 +114,6 @@ function usarMiUbicacion() {
     );
 }
 
-// CONFIABILIDAD: compara 3 modelos (ECMWF, GFS, ICON). Si coinciden, la confianza es alta.
-async function pedirConfianza(lugar) {
-    try {
-        const modelos = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless'];
-        const p = new URLSearchParams({
-            latitude: lugar.latitude, longitude: lugar.longitude,
-            daily: 'temperature_2m_max,precipitation_sum',
-            models: modelos.join(','), timezone: 'auto', forecast_days: '7'
-        });
-        const r = await fetch(`${URL_PRONOSTICO}?${p.toString()}`);
-        if (!r.ok) return null;
-        const d = (await r.json()).daily;
-        return d.time.map((_, i) => {
-            const t = modelos.map(m => d[`temperature_2m_max_${m}`]?.[i]).filter(v => v != null);
-            const ll = modelos.map(m => d[`precipitation_sum_${m}`]?.[i]).filter(v => v != null);
-            if (t.length < 2) return null;
-            const dif = Math.max(...t) - Math.min(...t);
-            let nivel = dif <= 2 ? 2 : (dif <= 4 ? 1 : 0);
-            const conLluvia = ll.filter(v => v >= 1).length;
-            if (conLluvia > 0 && conLluvia < ll.length) nivel = Math.max(0, nivel - 1);
-            return ['Baja', 'Media', 'Alta'][nivel];
-        });
-    } catch (e) { return null; }
-}
-
 async function pedirAire(lugar) {
     try {
         const r = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lugar.latitude}&longitude=${lugar.longitude}&current=us_aqi`);
@@ -158,8 +133,10 @@ function nivelAire(i) {
 function mostrarExtras(datos, aire) {
     const d = datos.daily, a = datos.current;
     const consejos = [];
-    if ((d.precipitation_probability_max[0] ?? 0) >= 50) consejos.push('☔ Llevá paraguas');
-    if (d.uv_index_max[0] >= 6) consejos.push('🧴 Usá protector solar');
+    const c = d.weather_code[0];
+    const hayLluvia = (d.precipitation_probability_max[0] ?? 0) >= 50 || (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95;
+    if (hayLluvia) consejos.push('☔ Llevá paraguas');
+    if (d.temperature_2m_max[0] >= 28) consejos.push('🧴 Usá protector solar');
     if (a.wind_gusts_10m >= 50) consejos.push('💨 Ráfagas fuertes, cuidado en la calle');
     if (d.temperature_2m_max[0] >= 33) consejos.push('🥵 Mucho calor: tomá agua');
     if (d.temperature_2m_min[0] <= 3) consejos.push('🧥 Frío intenso: abrigate bien');
@@ -499,7 +476,7 @@ function mostrarPronosticoPorHora(datos) {
 //  PRONÓSTICO DE LOS PRÓXIMOS DÍAS
 // =====================================================================
 
-function mostrarPronostico(datos, confianza) {
+function mostrarPronostico(datos) {
     const divPronostico = document.getElementById('pronostico');
     divPronostico.innerHTML = '<h2>Pronóstico para los próximos días</h2>';
 
@@ -531,7 +508,6 @@ function mostrarPronostico(datos, confianza) {
             <p class="maxima">↑ ${Math.round(diario.temperature_2m_max[i])}°C</p>
             <p class="minima">↓ ${Math.round(diario.temperature_2m_min[i])}°C</p>
             <p>🌧️ ${probLluvia}%</p>
-            <p class="confianza">🎯 Confianza: ${confianza && confianza[i] ? confianza[i] : '-'}</p>
         `;
 
         contenedorTarjetas.appendChild(tarjeta);
@@ -590,14 +566,17 @@ function mostrarAlertas(lugar, datos) {
         const fecha = iso => iso ? new Date(iso).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }) : '';
         const sev = { Minor: 'Leve', Moderate: 'Moderada', Severe: 'Severa', Extreme: 'Extrema' };
 
-        div.innerHTML = aqui.length === 0
-            ? `<p class="sin-alertas">✅ Sin alertas oficiales del SMN vigentes para este lugar (verificado a las ${hora}).</p>`
-            : aqui.map(a => `
+        const incompleto = datos.completo === false
+            ? '<p class="alerta-aviso">⚠️ No se pudo verificar la lista completa de alertas. Consultala en <a href="https://www.smn.gob.ar/alertas" target="_blank" rel="noopener">smn.gob.ar/alertas</a></p>'
+            : '';
+        const sinAlertas = `<p class="sin-alertas">✅ Sin alertas oficiales del SMN vigentes para este lugar (verificado a las ${hora}).</p>`;
+        const conAlertas = aqui.map(a => `
                 <div class="alerta sev-${esc(a.severidad)}">
                     <strong>🚨 ${esc(a.evento)} · Severidad ${esc(sev[a.severidad] || a.severidad)}</strong>
                     ${a.hasta ? `<p>Vigente hasta: ${esc(fecha(a.hasta))}</p>` : ''}
                     <details><summary>Ver detalle</summary><p>${esc(a.descripcion)}</p><p>${esc(a.instruccion)}</p></details>
                 </div>`).join('') + '<p class="fuente-alertas">Fuente: Servicio Meteorológico Nacional</p>';
+        div.innerHTML = aqui.length === 0 ? (incompleto || sinAlertas) : conAlertas + incompleto;
     }
     const cont = document.getElementById('datosClima');
     cont.insertBefore(div, cont.firstChild);
