@@ -9,7 +9,11 @@ const FEEDS = [
 async function bajar(url) {
     const r = await fetch(url, { headers: { 'User-Agent': 'clima-app-alertas' }, signal: AbortSignal.timeout(30000) });
     if (!r.ok) throw new Error(`${url} -> ${r.status}`);
-    return r.text();
+    const t = (await r.text()).replace(/<(\/?)cap:/g, '<$1');   // etiquetas con o sin prefijo "cap:"
+    if (!/<(rss|alert)[\s>]/.test(t)) {
+        console.log('DIAGNÓSTICO', url, '|', r.status, r.headers.get('content-type'), '|', t.slice(0, 300).replace(/\s+/g, ' '));
+    }
+    return t;
 }
 
 function decodificar(t) {
@@ -66,6 +70,7 @@ function leerAlerta(xml) {
     let fallos = urls.size - lista.length;
     for (let k = 0; k < lista.length; k += 10) {
         const bajados = await Promise.allSettled(lista.slice(k, k + 10).map(bajar));
+        bajados.forEach(r => { if (r.status === 'rejected') console.log('FALLÓ:', r.reason.message, r.reason.cause?.code || ''); });
         bajados.forEach(r => { if (r.status === 'fulfilled' && /<alert[\s>]/.test(r.value)) textos.push(r.value); else fallos++; });
     }
     const completo = principalOk && fallos === 0;
