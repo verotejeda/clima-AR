@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-11T20:59:14.966Z",
+ "actualizado": "2026-12-11T22:04:05.324Z",
  "completo": false,
  "alertas": [
   {
@@ -56968,6 +56968,168 @@
      [
       -27.46,
       -57.24
+     ]
+    ]
+   ]
+  },
+  {
+   "evento": "Tormentas",
+   "severidad": "Moderate",
+   "urgencia": "Future",
+   "titulo": "Tormentas",
+   "descripcion": "El área será afectada por tormentas de variada intensidad, algunas localmente fuertes. Las mismas estarán acompañadas por abundantes precipitaciones en cortos períodos, actividad eléctrica frecuente, granizo de forma ocasional y ráfagas que pueden superar los 70 km/h. Se prevén valores de precipitación acumulada entre 30 y 50 mm, que pueden excederse de forma local.",
+   "instruccion": "1- Evitá salir. 2- No saques la basura y limpiá desagües y sumideros. 3- Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua 4- Cerrá y alejate de puertas y ventanas. 5- Retirá o asegurá objetos que puedan ser arrastrados por el viento. 6- Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado.",
+   "desde": "2026-12-11T21:00:00-03:00",
+   "hasta": "2026-12-12T02:59:59-03:00",
+   "poligonos": [
+    [
+     [
+      -30.12,
+      -65.42
+     ],
+     [
+      -30.38,
+      -65.5
+     ],
+     [
+      -30.48,
+      -65.52
+     ],
+     [
+      -30.64,
+      -65.6
+     ],
+     [
+      -30.66,
+      -65.6
+     ],
+     [
+      -30.76,
+      -65.64
+     ],
+     [
+      -30.92,
+      -65.72
+     ],
+     [
+      -31.04,
+      -65.78
+     ],
+     [
+      -31.36,
+      -65.78
+     ],
+     [
+      -31.28,
+      -66.06
+     ],
+     [
+      -31.18,
+      -66.32
+     ],
+     [
+      -31.18,
+      -66.42
+     ],
+     [
+      -31.14,
+      -66.42
+     ],
+     [
+      -31.1,
+      -66.46
+     ],
+     [
+      -31.1,
+      -66.48
+     ],
+     [
+      -30.98,
+      -66.5
+     ],
+     [
+      -30.94,
+      -66.42
+     ],
+     [
+      -30.84,
+      -66.4
+     ],
+     [
+      -30.8,
+      -66.34
+     ],
+     [
+      -30.72,
+      -66.36
+     ],
+     [
+      -30.68,
+      -66.4
+     ],
+     [
+      -30.64,
+      -66.42
+     ],
+     [
+      -30.58,
+      -66.42
+     ],
+     [
+      -30.52,
+      -66.38
+     ],
+     [
+      -30.46,
+      -66.42
+     ],
+     [
+      -30.4,
+      -66.42
+     ],
+     [
+      -30.38,
+      -66.44
+     ],
+     [
+      -30.3,
+      -66.48
+     ],
+     [
+      -30.28,
+      -66.5
+     ],
+     [
+      -30.24,
+      -66.5
+     ],
+     [
+      -30.18,
+      -66.48
+     ],
+     [
+      -30.02,
+      -66.44
+     ],
+     [
+      -29.84,
+      -65.74
+     ],
+     [
+      -29.82,
+      -65.7
+     ],
+     [
+      -29.82,
+      -65.56
+     ],
+     [
+      -29.94,
+      -65.5
+     ],
+     [
+      -30.12,
+      -65.42
      ]
     ]
    ]
