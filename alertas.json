@@ -1,41 +1,7 @@
 {
- "actualizado": "2026-12-18T12:08:01.715Z",
+ "actualizado": "2026-12-18T13:26:26.562Z",
  "completo": true,
  "alertas": [
-  {
-   "evento": "TORMENTAS FUERTES",
-   "severidad": "Severe",
-   "urgencia": "Immediate",
-   "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
-   "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
-   "instruccion": "Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua. Alejate de zonas inundables y no ingreses en calles anegadas. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
-   "desde": "2026-12-18T11:29:00-03:00",
-   "hasta": "2026-12-18T13:29:00-03:00",
-   "poligonos": [
-    [
-     [
-      -31.48,
-      -65.4
-     ],
-     [
-      -31.28,
-      -65.45
-     ],
-     [
-      -31.16,
-      -64.37
-     ],
-     [
-      -31.45,
-      -64.36
-     ],
-     [
-      -31.48,
-      -65.4
-     ]
-    ]
-   ]
-  },
   {
    "evento": "TORMENTAS FUERTES",
    "severidad": "Severe",
@@ -90,40 +56,66 @@
    "evento": "TORMENTAS FUERTES",
    "severidad": "Severe",
    "urgencia": "Immediate",
-   "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
-   "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
-   "instruccion": "Retirá o asegurá objetos que puedan ser arrojados por el viento. Cerrá y alejate de puertas y ventanas. No te refugies debajo de marquesinas, carteles publicitarios, árboles o postes. Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua. Alejate de zonas inundables y no ingreses en calles anegadas. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
-   "desde": "2026-12-18T10:14:00-03:00",
-   "hasta": "2026-12-18T12:14:00-03:00",
+   "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
+   "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
+   "instruccion": "Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua. Alejate de zonas inundables y no ingreses en calles anegadas. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
+   "desde": "2026-12-18T12:11:00-03:00",
+   "hasta": "2026-12-18T14:11:00-03:00",
    "poligonos": [
     [
      [
-      -30.76,
-      -61.76
+      -31.12,
+      -64.07
      ],
      [
-      -30.32,
-      -62.04
+      -31.24,
+      -65.02
      ],
      [
-      -29.85,
-      -61.64
+      -30.73,
+      -64.81
      ],
      [
-      -30.09,
-      -59.95
+      -30.62,
+      -63.91
      ],
      [
-      -30.99,
-      -59.34
+      -31.12,
+      -64.07
+     ]
+    ]
+   ]
+  },
+  {
+   "evento": "TORMENTAS FUERTES",
+   "severidad": "Severe",
+   "urgencia": "Immediate",
+   "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
+   "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS Y OCASIONAL CAIDA DE GRANIZO",
+   "instruccion": "Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua. Alejate de zonas inundables y no ingreses en calles anegadas. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
+   "desde": "2026-12-18T11:29:00-03:00",
+   "hasta": "2026-12-18T13:29:00-03:00",
+   "poligonos": [
+    [
+     [
+      -31.48,
+      -65.4
      ],
      [
-      -31.88,
-      -59.86
+      -31.28,
+      -65.45
      ],
      [
-      -30.76,
-      -61.76
+      -31.16,
+      -64.37
+     ],
+     [
+      -31.45,
+      -64.36
+     ],
+     [
+      -31.48,
+      -65.4
      ]
     ]
    ]
