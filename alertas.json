@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T14:22:07.599Z",
+ "actualizado": "2026-12-19T14:57:09.156Z",
  "completo": true,
  "alertas": [
   {
@@ -9,29 +9,29 @@
    "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
    "descripcion": "TORMENTAS FUERTES CON RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
    "instruccion": "Retirá o asegurá objetos que puedan ser arrastrados por el viento. Cerrá y alejate de puertas y ventanas. Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. No te refugies debajo de marquesinas, carteles publicitarios, árboles o postes. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
-   "desde": "2026-12-19T12:39:00-03:00",
-   "hasta": "2026-12-19T14:39:00-03:00",
+   "desde": "2026-12-19T14:41:00-03:00",
+   "hasta": "2026-12-19T16:41:00-03:00",
    "poligonos": [
     [
      [
-      -35.55,
-      -66.75
+      -35.58,
+      -66.33
      ],
      [
-      -35.43,
-      -66.1
+      -35.42,
+      -65.11
      ],
      [
-      -36.48,
-      -65.43
+      -35.99,
+      -65.11
      ],
      [
-      -36.39,
-      -66.52
+      -35.98,
+      -66.29
      ],
      [
-      -35.55,
-      -66.75
+      -35.58,
+      -66.33
      ]
     ]
    ]
