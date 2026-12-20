@@ -1,45 +1,69 @@
 {
- "actualizado": "2026-12-20T11:00:04.961Z",
+ "actualizado": "2026-12-20T11:29:47.708Z",
  "completo": true,
  "alertas": [
   {
    "evento": "TORMENTAS FUERTES",
    "severidad": "Severe",
    "urgencia": "Immediate",
-   "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS",
-   "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS",
-   "instruccion": "Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua. Alejate de zonas inundables y no ingreses en calles anegadas. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
-   "desde": "2026-12-20T10:23:00-03:00",
-   "hasta": "2026-12-20T11:23:00-03:00",
+   "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
+   "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
+   "instruccion": "Retirá o asegurá objetos que puedan ser arrojados por el viento. Cerrá y alejate de puertas y ventanas. No te refugies debajo de marquesinas, carteles publicitarios, árboles o postes. Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua. Alejate de zonas inundables y no ingreses en calles anegadas. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
+   "desde": "2026-12-20T11:20:00-03:00",
+   "hasta": "2026-12-20T13:20:00-03:00",
    "poligonos": [
     [
      [
-      -36.84,
-      -58.35
+      -37.38,
+      -57.06
      ],
      [
-      -36.15,
-      -57.99
+      -37.25,
+      -57.77
      ],
      [
-      -36.11,
-      -57.24
+      -36.85,
+      -58.17
      ],
      [
-      -36.29,
-      -57.01
+      -36.65,
+      -57.83
      ],
      [
-      -36.83,
-      -57.09
+      -36.31,
+      -57.86
      ],
      [
-      -37.14,
-      -57.4
+      -36.01,
+      -58.41
      ],
      [
-      -36.84,
-      -58.35
+      -35.85,
+      -58.2
+     ],
+     [
+      -35.83,
+      -57.38
+     ],
+     [
+      -36.08,
+      -57.31
+     ],
+     [
+      -36.31,
+      -57.05
+     ],
+     [
+      -36.35,
+      -56.74
+     ],
+     [
+      -36.89,
+      -56.67
+     ],
+     [
+      -37.38,
+      -57.06
      ]
     ]
    ]
