@@ -1,37 +1,45 @@
 {
- "actualizado": "2026-12-22T18:35:03.366Z",
+ "actualizado": "2026-12-22T19:40:34.711Z",
  "completo": false,
  "alertas": [
   {
-   "evento": "TORMENTAS FUERTES",
+   "evento": "TORMENTAS SEVERAS",
    "severidad": "Severe",
    "urgencia": "Immediate",
-   "titulo": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
-   "descripcion": "TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
-   "instruccion": "Retirá o asegurá objetos que puedan ser arrojados por el viento. Cerrá y alejate de puertas y ventanas. No te refugies debajo de marquesinas, carteles publicitarios, árboles o postes. Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Desconectá los electrodomésticos y cortá el suministro eléctrico si ingresa agua. Alejate de zonas inundables y no ingreses en calles anegadas. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
-   "desde": "2026-12-22T18:05:00-03:00",
-   "hasta": "2026-12-22T19:05:00-03:00",
+   "titulo": "AVISO NARANJA POR TORMENTAS SEVERAS CON LLUVIAS INTENSAS, RAFAGAS Y CAIDA DE GRANIZO",
+   "descripcion": "TORMENTAS SEVERAS CON LLUVIAS INTENSAS, RAFAGAS Y CAIDA DE GRANIZO",
+   "instruccion": "Seguí las instrucciones de las autoridades locales. La calma es fundamental en estas situaciones. Permanecé en construcciones cerradas como casas, escuelas o edificios públicos. Evitá circular por calles inundadas o afectadas. Retirá o asegurá objetos que puedan ser arrastrados por el viento. No te refugies debajo de marquesinas, carteles publicitarios, árboles o postes. Mantenete alejado de artefactos eléctricos y evitá el uso de teléfonos con cable. Si estás al aire libre, buscá refugio inmediato en un edificio, casa o vehículo cerrado. Para minimizar el riesgo de ser alcanzado por un rayo, no permanezcas en playas, ríos, lagunas o piletas.",
+   "desde": "2026-12-22T19:02:00-03:00",
+   "hasta": "2026-12-22T21:02:00-03:00",
    "poligonos": [
     [
      [
-      -31.87,
-      -62.75
+      -31.32,
+      -62.21
      ],
      [
-      -31.35,
-      -62.98
+      -30.95,
+      -62.18
      ],
      [
-      -31.06,
-      -61.72
+      -30.84,
+      -60.22
      ],
      [
-      -31.84,
-      -61.46
+      -31.46,
+      -59.91
      ],
      [
-      -31.87,
-      -62.75
+      -31.8,
+      -60.23
+     ],
+     [
+      -31.73,
+      -62.16
+     ],
+     [
+      -31.32,
+      -62.21
      ]
     ]
    ]
